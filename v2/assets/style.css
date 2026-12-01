@@ -419,6 +419,75 @@ ol.jump a:hover, ol.jump a:focus { border-color: var(--accent); text-decoration:
 .lesson-plan li { min-width: 0; overflow-wrap: anywhere; }
 .lesson-plan li > pre { max-width: calc(100vw - 4rem); }
 
+/* ---------- v3 (Flow C): the same boxes as v2, in teal ---------- */
+.version-v3 .v2-band { background: #e7f3f1; color: #0d3b36; border-bottom-color: #1f7a6d; }
+.version-v3 .v2-band a { color: #0d3b36; }
+.version-v3 .v2-change, .version-v3 .v2-note { border-color: #b7dcd5; border-left-color: #1f7a6d; background: #f3faf8; }
+.version-v3 .vtag { border-color: #1f7a6d; color: #0d4d45; background: #e7f3f1; }
+.flow-change p { max-width: 60rem; }
+a.code.removed { text-decoration-line: line-through; }
+.removed-note { font-size: .82em; color: var(--muted); white-space: nowrap; }
+.cat-bus { --c: #8a5a14; }
+.glance-link { margin: .6rem 0 1rem; }
+
+/* ---------- syllabus at a glance (glance.html): one A4 sheet when printed ---------- */
+.ataglance { max-width: 72rem; }
+.ataglance .ag-head h1 { margin-bottom: .2rem; }
+.ataglance .ag-sub { display: block; font-size: .5em; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.ataglance .ag-stamp { font-size: .9rem; color: var(--ink-2); max-width: none; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: .3rem 0; }
+.ataglance .ag-screen { font-size: .9rem; color: var(--muted); }
+.ataglance .ag-sems { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.4rem; margin: .8rem 0 1rem; }
+.ataglance .ag-sem table, .ataglance table.ag-tracks, .ataglance table.ag-totals { width: 100%; border-collapse: collapse; font-size: .86rem; line-height: 1.25; margin: 0; }
+.ataglance caption { text-align: left; font-weight: 700; font-size: 1rem; padding: 0 0 .2rem; caption-side: top; }
+.ataglance caption span { font-weight: 400; color: var(--muted); font-size: .85em; margin-left: .3rem; }
+.ataglance th, .ataglance td { padding: .12rem .35rem; border-bottom: 1px solid var(--rule-2); vertical-align: top; text-align: left; }
+.ataglance thead th { font-size: .78rem; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--rule); background: none; }
+.ataglance .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; width: 2.2rem; }
+.ataglance .ag-code { white-space: nowrap; width: 5.6rem; font-variant-numeric: tabular-nums; }
+.ataglance a { text-decoration: none; }
+.ataglance tfoot th, .ataglance tfoot td { font-weight: 700; border-top: 1px solid var(--rule); border-bottom: 0; font-size: .8rem; }
+.ataglance tfoot td.num { font-size: .86rem; }
+.ataglance .ag-ged td { color: var(--ink-2); }
+.ataglance .ag-slot td { font-style: italic; }
+.ataglance .ag-tag { font-size: .68rem; font-style: normal; border: 1px solid var(--rule); padding: 0 .25rem; color: var(--ink-2); white-space: nowrap; }
+.ataglance .ag-bottom h2 { font-size: 1rem; margin: .8rem 0 .3rem; }
+.ataglance .ag-bottom h2 span { font-weight: 400; font-size: .85em; color: var(--muted); }
+.ataglance table.ag-tracks td:first-child { width: 9rem; }
+.ataglance table.ag-totals td, .ataglance table.ag-totals th { text-align: right; }
+.ataglance table.ag-totals td:first-child, .ataglance table.ag-totals th:first-child { text-align: left; }
+.ataglance .ag-sum, .ataglance .ag-note { font-size: .85rem; max-width: none; margin: .35rem 0; }
+.ataglance .ag-note { color: var(--muted); }
+.ataglance .table-wrap { overflow: visible; margin: 0; }
+@media (max-width: 760px) { .ataglance .ag-sems { grid-template-columns: minmax(0, 1fr); } }
+.glance-page main { page: glance; }
+@page glance { size: A4 portrait; margin: 8mm 9mm; }
+@media print {
+  body.glance-page { font-size: 6.6pt; background: #fff; }
+  body.glance-page .masthead, body.glance-page .sidebar, body.glance-page .mobile-nav, body.glance-page .crumbs, body.glance-page .sitefoot,
+  body.glance-page .draft-band, body.glance-page .v2-band, body.glance-page .topnav, body.glance-page .ag-screen, body.glance-page .skip { display: none !important; }
+  body.glance-page .layout, body.glance-page main { display: block; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  body.glance-page main > * { max-width: none !important; }
+  .ataglance { max-width: none; }
+  .ataglance .ag-head h1 { font-size: 13pt; margin: 0; }
+  .ataglance .ag-head h1::before, .ataglance h2::before { display: none !important; }
+  .ataglance .ag-sub { font-size: 7.5pt; display: inline; margin-left: .6em; }
+  .ataglance .ag-stamp { font-size: 6.8pt; margin: 1mm 0 1.5mm; padding: .5mm 0; border-color: #000; }
+  .ataglance .ag-sems { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6mm 4mm; margin: 0 0 1.5mm; }
+  .ataglance .ag-sem, .ataglance table, .ataglance tr { break-inside: avoid; }
+  .ataglance .ag-sem table, .ataglance table.ag-tracks, .ataglance table.ag-totals { font-size: 6.6pt; line-height: 1.18; }
+  .ataglance caption { font-size: 7.6pt; padding: 0 0 .3mm; }
+  .ataglance th, .ataglance td { padding: .15mm .8mm; border-bottom: .2mm solid #ccc; }
+  .ataglance thead th { font-size: 6pt; color: #444; border-bottom: .25mm solid #000; }
+  .ataglance tfoot th, .ataglance tfoot td, .ataglance tfoot td.num { font-size: 6.4pt; border-top: .25mm solid #000; }
+  .ataglance .ag-code { width: 13mm; }
+  .ataglance .num { width: 5mm; }
+  .ataglance .ag-tag { font-size: 5.2pt; padding: 0 .4mm; border-color: #777; }
+  .ataglance .ag-bottom h2 { font-size: 7.6pt; margin: 1.2mm 0 .5mm; border: 0; padding: 0; }
+  .ataglance table.ag-tracks td:first-child { width: 26mm; }
+  .ataglance .ag-sum, .ataglance .ag-note { font-size: 6.4pt; margin: .6mm 0; }
+  .ataglance a { color: #000; }
+}
+
 /* ===== design option: editorial ===== */
 /* Design option E: "Editorial".
    A bold, modern university look: a deep indigo colour block for the header, key figures and footer,
